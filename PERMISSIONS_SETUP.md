@@ -30,8 +30,8 @@ This project now uses Spatie Laravel Permissions to manage user roles and access
 - File: `database/seeders/RolePermissionSeeder.php`
 
 #### AssignUserRolesSeeder
-- Assigns `admin` role to the first user in the database
-- Assigns `user` role to all other users
+- Assigns `admin` role to the seeded user `nick@cara.dev`
+- Assigns `user` role to all users that do not have a role yet
 - File: `database/seeders/AssignUserRolesSeeder.php`
 
 ### 3. Updated Components
@@ -163,7 +163,7 @@ Spatie Permissions creates the following tables:
 ## Testing
 
 ### Test as Admin
-1. Log in with the first user (automatically assigned admin role)
+1. Log in with the seeded admin user (nick@cara.dev)
 2. Navigate to dashboard
 3. You should see the full image management interface
 

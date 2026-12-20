@@ -58,13 +58,13 @@ php artisan user:assign-role user@example.com user
 
 ## 🎯 Current Setup
 
-✅ **test@example.com** - Already assigned **admin** role
+✅ **nick@cara.dev** - Already assigned **admin** role (seeded by `DatabaseSeeder`)
 - This user can manage home page images
 
 ## 📝 Test Your Setup
 
 ### Test as Admin:
-1. Login with: `test@example.com`
+1. Login with: `nick@cara.dev`
 2. Visit `/dashboard`
 3. You should see the image management interface
 
@@ -110,5 +110,5 @@ php artisan user:assign-role user@example.com user
 
 ## 🎉 You're All Set!
 
-Everything is configured and ready to use. The first user (test@example.com) is already an admin and can manage images.
+Everything is configured and ready to use. The seeded user (nick@cara.dev) is already an admin and can manage images.
 

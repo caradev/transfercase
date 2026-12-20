@@ -1,6 +1,6 @@
 # ✅ FINAL VERIFICATION - ALL SYSTEMS GO!
 
-**Date:** February 23, 2026  
+**Date:** February 23, 2026 (facts re-synced with the code on December 19, 2026)  
 **Status:** 🟢 FULLY OPERATIONAL
 
 ---
@@ -25,7 +25,7 @@
 
 ### ✅ Admin User Configured: 1/1
 ```
-✓ test@example.com → admin role
+✓ nick@cara.dev → admin role
 ```
 
 ### ✅ Permissions: 1/1
@@ -57,8 +57,8 @@
 ```
 ✓ Mail class: ContactInquiryMail.php
 ✓ Email template: emails/contact-inquiry.blade.php
-✓ Mailer: mailpit (local testing)
-✓ Recipient: info@cara.dev
+✓ Mailer: log (default from .env.example; mailpit optional)
+✓ Recipient: transfercasegeo@aol.com (via MAIL_TO_ADDRESS)
 ```
 
 ### ✅ Models: 2/2
@@ -74,7 +74,7 @@
 ✓ Contact Inquiries link (admin only)
 ```
 
-### ✅ Documentation: 8 Files
+### ✅ Documentation: 11 Files
 ```
 ✓ HOME_IMAGE_SETUP.md
 ✓ PERMISSIONS_SETUP.md
@@ -84,6 +84,9 @@
 ✓ ADMIN_CHECKLIST.md
 ✓ CONTACT_FORM_DOCUMENTATION.md
 ✓ CONTACT_FORM_QUICK_START.md
+✓ AGENTS.md
+✓ CLAUDE.md
+✓ SYSTEM_STATUS.md
 ```
 
 ---
@@ -93,7 +96,7 @@
 ### 1. Test Contact Form
 ```bash
 URL: http://localhost:8000/#contact
-Action: Fill out and submit form
+Action: Fill out the form (including the math CAPTCHA) and submit it
 Expected: Success message appears
 ```
 
@@ -106,7 +109,7 @@ Expected: Email with inquiry details
 ### 3. Test Admin Panel
 ```bash
 URL: http://localhost:8000/login
-Login: test@example.com
+Login: nick@cara.dev (seeded admin)
 Expected: See "Administration" menu with 2 items
 ```
 
@@ -148,7 +151,8 @@ Expected: See user management interface
 
 ### 📧 Contact Form System
 - [x] Public form on home page
-- [x] Email to info@cara.dev
+- [x] Math CAPTCHA (server-side validated)
+- [x] Email to the configured recipient (MAIL_TO_ADDRESS)
 - [x] Database storage
 - [x] Admin view all inquiries
 - [x] Admin delete inquiries
@@ -216,14 +220,14 @@ Before deploying to production:
 
 ### Email Configuration
 - [ ] Update `.env` with production mail settings
-- [ ] Test email delivery to info@cara.dev
+- [ ] Test email delivery to the configured recipient (MAIL_TO_ADDRESS)
 - [ ] Configure SPF/DKIM records
 - [ ] Set up queue worker (recommended)
 
 ### Security
 - [ ] Review and update CSRF settings
 - [ ] Configure rate limiting
-- [ ] Add Google reCAPTCHA (optional)
+- [ ] Add Google reCAPTCHA (optional; a built-in math CAPTCHA already guards the form)
 - [ ] Set up SSL certificate
 
 ### Performance
@@ -250,7 +254,7 @@ Before deploying to production:
 | Dashboard | `/dashboard` | Auth |
 | User Management | `/admin/users` | Admin |
 | Contact Inquiries | `/admin/contact-inquiries` | Admin |
-| Mailpit (Dev) | `http://localhost:8025` | Local |
+| Mailpit (optional) | `http://localhost:8025` | Local |
 
 ---
 
@@ -263,7 +267,7 @@ Before deploying to production:
 - **Permissions:** `PERMISSIONS_SETUP.md`
 
 ### Key Files to Edit
-- **Email Recipient:** `app/Livewire/ContactForm.php` (line ~39)
+- **Email Recipient:** `.env` `MAIL_TO_ADDRESS` (or the `to` block in `config/mail.php`) — the component reads `config('mail.to.address')`
 - **Email Template:** `resources/views/emails/contact-inquiry.blade.php`
 - **Form Fields:** `resources/views/livewire/contact-form.blade.php`
 

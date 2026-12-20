@@ -1,5 +1,7 @@
 # Home Image Livewire Component Setup
 
+> **Note (added December 19, 2026):** since this guide was written, role-based permission checks were added — uploading/deleting now requires the `manage home image` permission (admin role), and regular users see a welcome message instead of the upload form. See `PERMISSIONS_SETUP.md`.
+
 ## Created Components
 
 ### 1. DisplayImage Component (`app/Livewire/DisplayImage.php`)
@@ -9,7 +11,7 @@
 - Located in: `/home/nickmont/PhpstormProjects/transfercase/app/Livewire/DisplayImage.php`
 
 ### 2. ManageHomeImage Component (`app/Livewire/ManageHomeImage.php`)
-- Allows authenticated users to upload and manage the home page image
+- Allows users with the `manage home image` permission (admin role) to upload and manage the home page image
 - Features:
   - Upload new images with validation (max 5MB, image files only)
   - Preview before uploading

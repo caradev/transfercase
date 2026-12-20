@@ -14,7 +14,7 @@ All files have been created and verified:
 
 ### 1. Test Admin Access
 ```bash
-# You're already an admin (test@example.com)
+# You're already an admin (nick@cara.dev)
 # Just login and navigate to: http://your-app-url/admin/users
 ```
 
@@ -92,7 +92,7 @@ All files have been created and verified:
 - ✅ User removed from table
 
 ### 8. Test Self-Delete Prevention
-1. Try to delete your own account (test@example.com)
+1. Try to delete your own account (nick@cara.dev)
 
 **Expected Result:**
 - ✅ "Delete" button is not visible for your own account
@@ -219,5 +219,5 @@ All components verified:
 
 ## 🎉 Ready to Use!
 
-Your admin user management system is fully functional. Login as `test@example.com` and navigate to `/admin/users` to start managing users!
+Your admin user management system is fully functional. Login as `nick@cara.dev` and navigate to `/admin/users` to start managing users!
 

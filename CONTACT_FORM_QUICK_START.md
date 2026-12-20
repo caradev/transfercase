@@ -19,8 +19,8 @@ All components are installed, configured, and ready to use.
 - **Navigation:** Sidebar → Administration → Contact Inquiries
 
 ### Email Testing (Development)
-- **Mailpit Dashboard:** `http://localhost:8025`
-- **All emails:** Captured locally (not sent to real addresses)
+- **Default (`log` mailer):** Emails are written to `storage/logs/laravel.log`
+- **Mailpit (optional):** Run Mailpit and set `MAIL_MAILER=mailpit` to capture emails at `http://localhost:8025`
 
 ---
 
@@ -28,7 +28,7 @@ All components are installed, configured, and ready to use.
 
 1. ✅ **Form validates** all fields
 2. ✅ **Saves to database** (`contact_inquiries` table)
-3. ✅ **Sends email** to `info@cara.dev`
+3. ✅ **Sends email** to the recipient configured in `MAIL_TO_ADDRESS` (default `transfercasegeo@aol.com`)
 4. ✅ **Shows success message** to user
 5. ✅ **Resets form** for next submission
 6. ✅ **Admin can view** in dashboard immediately
@@ -47,6 +47,7 @@ All components are installed, configured, and ready to use.
    - Phone: (631) 226-1448 (optional)
    - Subject: Testing Contact Form (optional)
    - Message: This is a test inquiry to verify the system works.
+   - Captcha: Answer the math question shown on the form
 4. Click "Send message"
 5. Verify "Thank you for contacting us!" message appears
 ```
@@ -67,7 +68,7 @@ All components are installed, configured, and ready to use.
 ### Test 3: View in Admin Dashboard
 ```bash
 1. Login as admin: http://localhost:8000/login
-   Email: test@example.com
+   Email: nick@cara.dev (seeded admin from `php artisan db:seed`)
    Password: [your admin password]
 2. Click "Contact Inquiries" in sidebar
 3. You should see:
@@ -141,7 +142,7 @@ php artisan migrate
 ```bash
 php artisan tinker
 >>> $inquiry = App\Models\ContactInquiry::first();
->>> Mail::to('info@cara.dev')->send(new App\Mail\ContactInquiryMail($inquiry));
+>>> Mail::to(config('mail.to.address'))->send(new App\Mail\ContactInquiryMail($inquiry));
 >>> exit
 ```
 
@@ -212,7 +213,7 @@ php artisan user:assign-role your-email@example.com admin
 ### Issue: Emails not appearing in Mailpit
 **Solution:**
 1. Check Mailpit is running: `http://localhost:8025`
-2. Verify `.env` has: `MAIL_MAILER=mailpit`
+2. Verify `.env` has: `MAIL_MAILER=mailpit` (the `.env.example` default is `log`, which writes emails to `storage/logs/laravel.log` instead)
 3. Clear config: `php artisan config:clear`
 4. Try sending test email (see commands above)
 
@@ -265,11 +266,12 @@ Edit: `resources/views/livewire/contact-form.blade.php`
 
 ## 📧 Email Configuration for Production
 
-### Current (.env) - Development
+### Current (.env.example) - Development
 ```env
-MAIL_MAILER=mailpit
+MAIL_MAILER=log
 MAIL_HOST=127.0.0.1
-MAIL_PORT=1025
+MAIL_PORT=2525
+MAIL_TO_ADDRESS=transfercasegeo@aol.com
 ```
 
 ### Production - Gmail Example
@@ -309,6 +311,7 @@ php artisan config:cache
 - [x] Phone field (optional)
 - [x] Subject field (optional)
 - [x] Message field (required, min 10 chars)
+- [x] Math CAPTCHA (required, server-side validated)
 - [x] Real-time validation
 - [x] Success/error messages
 - [x] Loading states
@@ -319,7 +322,7 @@ php artisan config:cache
 - [x] Dark mode support
 
 ### Email System
-- [x] Sends to info@cara.dev
+- [x] Sends to the configured recipient (MAIL_TO_ADDRESS)
 - [x] Professional HTML template
 - [x] Reply-to header
 - [x] Subject line with inquiry subject
@@ -358,7 +361,7 @@ php artisan config:cache
 | Requirement | Status | Details |
 |-------------|--------|---------|
 | Contact form on home page | ✅ DONE | At `/#contact` |
-| Emails to info@cara.dev | ✅ DONE | Automatic on submit |
+| Emails to configured recipient | ✅ DONE | Via MAIL_TO_ADDRESS |
 | Save to database | ✅ DONE | contact_inquiries table |
 | Admin can view | ✅ DONE | At `/admin/contact-inquiries` |
 | Admin can delete | ✅ DONE | With confirmation dialog |
@@ -399,7 +402,7 @@ Everything is installed, configured, and tested. The contact form system is **10
 
 ### Your Next Steps:
 1. ✅ **Test the form** - Submit an inquiry from home page
-2. ✅ **Check Mailpit** - Verify email was sent
+2. ✅ **Check the sent email** - In `storage/logs/laravel.log` (or Mailpit, if configured)
 3. ✅ **View in admin** - See the inquiry in dashboard
 4. ✅ **For production** - Update `.env` with real email service
 

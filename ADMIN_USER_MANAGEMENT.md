@@ -300,7 +300,7 @@ Only users with the `admin` role see the "Administration" menu section.
 
 ### Test as Admin
 ```bash
-# Login with test@example.com (already an admin)
+# Login with nick@cara.dev (seeded admin)
 # Navigate to /admin/users
 # You should see the user management interface
 ```
